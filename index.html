@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نماکاران محمدی</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <h1>نماکاران محمدی</h1>
+        <span>Architecture & Facade</span>
+    </div>
+
+    <nav class="nav">
+        <button onclick="showPage('guestPage')">مهمان</button>
+        <button onclick="showPage('loginPage')">مدیریت</button>
+    </nav>
+</header>
+
+
+<main>
+
+    <!-- مهمان -->
+    <section id="guestPage" class="page">
+
+        <section class="hero">
+            <div class="hero-image"></div>
+
+            <div class="hero-content">
+                <span class="eyebrow">NAMAKARAN MOHAMMADI</span>
+
+                <h2>
+                    طراحی و اجرای نما
+                </h2>
+
+                <p>
+                    مجموعه‌ای از پروژه‌ها و نمونه‌کارهای ثبت‌شده
+                </p>
+
+                <button class="primary-btn" onclick="scrollToProjects()">
+                    مشاهده نمونه‌کارها
+                </button>
+            </div>
+        </section>
+
+
+        <section class="intro-section">
+            <div class="section-image image-intro"></div>
+
+            <div class="section-text">
+                <span class="eyebrow">PORTFOLIO</span>
+                <h2>نمونه‌کارهای منتخب</h2>
+                <p>
+                    پروژه‌ها، جزئیات اجرا و تصاویر ثبت‌شده در این بخش نمایش داده می‌شوند.
+                </p>
+            </div>
+        </section>
+
+
+        <section id="projectsSection" class="projects-section">
+
+            <div class="section-heading">
+                <span class="eyebrow">PROJECTS</span>
+                <h2>پروژه‌ها</h2>
+            </div>
+
+            <div id="projectsGrid" class="projects-grid"></div>
+
+        </section>
+
+    </section>
+
+
+    <!-- ورود مدیریت -->
+    <section id="loginPage" class="page hidden">
+
+        <div class="login-wrap">
+
+            <div class="login-image"></div>
+
+            <div class="login-box">
+
+                <span class="eyebrow">PRIVATE ACCESS</span>
+
+                <h2>مدیریت</h2>
+
+                <p>
+                    ورود به پنل مدیریت پروژه‌ها
+                </p>
+
+                <input
+                    id="managerPassword"
+                    type="password"
+                    placeholder="رمز عبور"
+                >
+
+                <button
+                    class="primary-btn full"
+                    onclick="loginManager()"
+                >
+                    ورود
+                </button>
+
+                <div id="loginMessage" class="message"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- پنل مدیریت -->
+    <section id="adminPage" class="page hidden">
+
+        <div class="admin-head">
+
+            <div>
+                <span class="eyebrow">CONTROL PANEL</span>
+                <h2>مدیریت پروژه‌ها</h2>
+            </div>
+
+            <button
+                class="secondary-btn"
+                onclick="logoutManager()"
+            >
+                خروج
+            </button>
+
+        </div>
+
+
+        <div class="admin-grid">
+
+            <div class="admin-form">
+
+                <div class="section-heading left">
+                    <span class="eyebrow">NEW PROJECT</span>
+                    <h2>ثبت پروژه</h2>
+                </div>
+
+                <input
+                    id="projectName"
+                    type="text"
+                    placeholder="نام پروژه"
+                >
+
+                <input
+                    id="projectSubject"
+                    type="text"
+                    placeholder="موضوع پروژه"
+                >
+
+                <textarea
+                    id="projectDescription"
+                    placeholder="توضیحات پروژه"
+                ></textarea>
+
+                <input
+                    id="projectLocation"
+                    type="text"
+                    placeholder="مکان پروژه"
+                >
+
+                <label class="file-label">
+                    تصویر پروژه
+                    <input
+                        id="projectImages"
+                        type="file"
+                        accept="image/*"
+                        multiple
+                    >
+                </label>
+
+                <label class="file-label">
+                    ویدئوی پروژه
+                    <input
+                        id="projectVideos"
+                        type="file"
+                        accept="video/*"
+                        multiple
+                    >
+                </label>
+
+                <button
+                    class="primary-btn full"
+                    onclick="saveProject()"
+                >
+                    ثبت پروژه
+                </button>
+
+                <div id="saveMessage" class="message"></div>
+
+            </div>
+
+
+            <div class="admin-projects">
+
+                <div class="section-heading left">
+                    <span class="eyebrow">PROJECT MANAGEMENT</span>
+                    <h2>پروژه‌های ثبت‌شده</h2>
+                </div>
+
+                <div id="adminProjectsList"></div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="footer-line"></div>
+
+    <div class="footer-content">
+        <span>نماکاران محمدی</span>
+        <small>Powered by 𝓜𝓸𝓱𝓪𝓶𝓶𝓪𝓭𝓲</small>
+    </div>
+
+</footer>
+
+<script src="script.js"></script>
+<!-- دکمه ارتباط با ما -->
+<button class="contact-circle" id="contactCircle" type="button">
+    <span>ارتباط<br>با ما</span>
+</button>
+
+<!-- پنجره شماره تماس -->
+<div class="contact-modal" id="contactModal">
+    <div class="contact-modal-box">
+
+        <button class="contact-close" id="contactClose" type="button">
+            ×
+        </button>
+
+        <div class="contact-modal-line"></div>
+
+        <span class="contact-label">
+            ارتباط با ما
+        </span>
+
+        <div class="contact-number">
+            09123411805
+        </div>
+
+        <p>
+            برای ارتباط با ما می‌توانید با این شماره تماس بگیرید.
+        </p>
+
+        <button
+            class="copy-number"
+            id="copyNumber"
+            type="button"
+        >
+            کپی شماره
+        </button>
+
+        <div
+            class="copy-message"
+            id="copyMessage"
+        ></div>
+
+    </div>
+</body>
+</html>
